@@ -11,11 +11,7 @@ const port = process.env.PORT || 5000;
 const app = express();
 
 // Enable CORS
-app.use(cors({
-    origin: "*",       // Allow all origins
-    methods: ["GET", "POST", "PUT", "DELETE"],
-    allowedHeaders: ["Content-Type", "Authorization"]
-  }));
+app.use(cors());
 
 // Parse JSON requests
 app.use(express.json({ limit: "10mb" }));
@@ -30,6 +26,13 @@ app.use((req, res, next) => {
 app.use("/api", router);
 
 // Start server
-app.listen(port, () => {
-    console.log(`🚀 ServiceHood backend running on port ${port}`);
-});
+app.listen(
+    {
+      host: "0.0.0.0",
+      port: port
+    },
+    () => {
+      console.log(`🚀 ServiceHood backend running on port ${port} (IPv4 forced)`);
+    }
+  );
+  
